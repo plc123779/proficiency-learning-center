@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Proficiency Learning Center - Study Abroad & Language Courses</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+        }
+
+        /* Header & Navigation */
+        header {
+            background: linear-gradient(135deg, #002147 0%, #004aad 100%);
+            color: white;
+            padding: 20px 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .header-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 20px;
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: bold;
+        }
+
+        nav {
+            display: flex;
+            gap: 30px;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            transition: opacity 0.3s;
+        }
+
+        nav a:hover {
+            opacity: 0.8;
+            text-decoration: underline;
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(rgba(0, 33, 71, 0.7), rgba(0, 74, 173, 0.7)),
+                        url('https://images.unsplash.com/photo-1523240795612-9a054b0db644?w=1200&h=500&fit=crop') no-repeat center;
+            background-size: cover;
+            color: white;
+            padding: 120px 20px;
+            text-align: center;
+            min-height: 500px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .hero h2 {
+            font-size: 48px;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+        }
+
+        .hero p {
+            font-size: 20px;
+            margin-bottom: 30px;
+            text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.5);
+        }
+
+        .cta-button {
+            display: inline-block;
+            background: #25D366;
+            color: white;
+            padding: 12px 30px;
+            border-radius: 5px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: background 0.3s;
+        }
+
+        .cta-button:hover {
+            background: #20BA5A;
+        }
+
+        /* Sections */
+        section {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 60px 20px;
+        }
+
+        section h2 {
+            font-size: 36px;
+            margin-bottom: 40px;
+            text-align: center;
+            color: #002147;
+            position: relative;
+            padding-bottom: 20px;
+        }
+
+        section h2:after {
+            content: '';
+            display: block;
+            width: 80px;
+            height: 4px;
+            background: #004aad;
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+
+        /* Services/Cards */
+        .services {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+
+        .card {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s, box-shadow 0.3s;
+            border-top: 4px solid #004aad;
+        }
+
+        .card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+        }
+
+        .card h3 {
+            color: #002147;
+            margin-bottom: 15px;
+            font-size: 22px;
+        }
+
+        .card p {
+            color: #555;
+            line-height: 1.8;
+        }
+
+        /* About Section */
+        .about-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            align-items: center;
+            margin-top: 40px;
+        }
+
+        .about-text h3 {
+            color: #004aad;
+            margin-bottom: 15px;
+            font-size: 20px;
+        }
+
+        .about-text p {
+            margin-bottom: 15px;
+            color: #555;
+            line-height: 1.8;
+        }
+
+        /* Contact Section */
+        .contact {
+            background: #f8f9fa;
+        }
+
+        .contact-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            margin-top: 40px;
+        }
+
+        .contact-info h3 {
+            color: #002147;
+            margin-bottom: 20px;
+            font-size: 20px;
+        }
+
+        .contact-info p {
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: #555;
+        }
+
+        .contact-info p strong {
+            color: #004aad;
+        }
+
+        form {
+            display: flex;
+            flex-direction: column;
+        }
+
+        form input,
+        form textarea {
+            padding: 12px;
+            margin-bottom: 15px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-family: Arial, sans-serif;
+            font-size: 14px;
+            transition: border-color 0.3s;
+        }
+
+        form input:focus,
+        form textarea:focus {
+            outline: none;
+            border-color: #004aad;
+            box-shadow: 0 0 5px rgba(0, 74, 173, 0.2);
+        }
+
+        form button {
+            padding: 12px;
+            background: #004aad;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background 0.3s;
+            font-size: 16px;
+        }
+
+        form button:hover {
+            background: #002147;
+        }
+
+        /* WhatsApp Button */
+        .whatsapp {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: #25D366;
+            color: white;
+            padding: 15px;
+            border-radius: 50%;
+            text-decoration: none;
+            font-size: 24px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+            transition: transform 0.3s, box-shadow 0.3s;
+            z-index: 50;
+        }
+
+        .whatsapp:hover {
+            transform: scale(1.1);
+            box-shadow: 0 6px 16px rgba(0, 0, 0, 0.3);
+        }
+
+        /* Footer */
+        footer {
+            background: #002147;
+            color: white;
+            text-align: center;
+            padding: 30px 20px;
+            margin-top: 60px;
+        }
+
+        footer p {
+            margin-bottom: 10px;
+        }
+
+        .footer-links {
+            margin-top: 15px;
+        }
+
+        .footer-links a {
+            color: #25D366;
+            text-decoration: none;
+            margin: 0 15px;
+            transition: opacity 0.3s;
+        }
+
+        .footer-links a:hover {
+            opacity: 0.8;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .header-container {
+                flex-direction: column;
+                gap: 15px;
+            }
+
+            nav {
+                flex-wrap: wrap;
+                justify-content: center;
+                gap: 15px;
+            }
+
+            .hero h2 {
+                font-size: 32px;
+            }
+
+            .hero p {
+                font-size: 16px;
+            }
+
+            .about-content,
+            .contact-container {
+                grid-template-columns: 1fr;
+            }
+
+            section h2 {
+                font-size: 28px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header & Navigation -->
+    <header>
+        <div class="header-container">
+            <div class="logo">🎓 Proficiency Learning Center</div>
+            <nav>
+                <a href="#home">Home</a>
+                <a href="#courses">Courses</a>
+                <a href="#about">About</a>
+                <a href="#contact">Contact</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <div class="hero" id="home">
+        <h2>Study, Prepare, and Go Abroad</h2>
+        <p>IELTS | PTE | Japanese Language | Study Abroad Guidance</p>
+        <a href="#contact" class="cta-button">Get Started Today</a>
+    </div>
+
+    <!-- Courses Section -->
+    <section id="courses">
+        <h2>Our Courses</h2>
+        <div class="services">
+            <div class="card">
+                <h3>📝 IELTS Preparation</h3>
+                <p>Expert training with mock tests and practice sessions. Achieve your target band score with our experienced instructors and comprehensive study materials.</p>
+            </div>
+            <div class="card">
+                <h3>💻 PTE Preparation</h3>
+                <p>Computer-based practice with real exam patterns. Master the Pearson Test of English with our advanced learning platform and personalized coaching.</p>
+            </div>
+            <div class="card">
+                <h3>🗾 Japanese Language</h3>
+                <p>Learn Japanese for study and work opportunities. From basic communication to advanced proficiency levels, we guide you through every stage.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- About/Study Abroad Section -->
+    <section id="about">
+        <h2>Study Abroad Services</h2>
+        <div class="about-content">
+            <div class="about-text">
+                <h3>Your Complete Study Abroad Partner</h3>
+                <p>We help students apply to countries like Japan, Australia, UK, and more. Our comprehensive services ensure a smooth transition to international education.</p>
+                <h3>What We Offer:</h3>
+                <p>✓ University selection and application guidance<br>
+                   ✓ Documentation and visa processing support<br>
+                   ✓ Interview preparation<br>
+                   ✓ Scholarship opportunities<br>
+                   ✓ Pre-departure orientation</p>
+            </div>
+            <div class="about-text">
+                <h3>Why Choose Us?</h3>
+                <p><strong>Experienced Team:</strong> Our counselors have helped hundreds of students achieve their dreams of studying abroad.</p>
+                <p><strong>Personalized Approach:</strong> Every student is unique. We create customized plans based on your goals and background.</p>
+                <p><strong>Step-by-Step Guidance:</strong> From documentation to visa processing, we guide you through every step of the journey.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="contact">
+        <h2>Contact Us</h2>
+        <div class="contact-container">
+            <div class="contact-info">
+                <h3>Get in Touch</h3>
+                <p>📍 <strong>Location:</strong> Mitrapark, Kathmandu (Near Texas College)</p>
+                <p>📞 <strong>Phone:</strong> 9802373163</p>
+                <p>📧 <strong>Email:</strong> plceducationandcounsultancyplc@gmail.com</p>
+                <p style="margin-top: 30px; font-size: 14px; color: #666;">
+                    We're available Monday to Saturday, 10 AM - 6 PM (Nepal Time). Feel free to reach out with any questions!
+                </p>
+            </div>
+
+            <div>
+                <h3>Send Inquiry</h3>
+                <form>
+                    <input type="text" placeholder="Your Name" required>
+                    <input type="email" placeholder="Your Email" required>
+                    <input type="tel" placeholder="Your Phone Number" required>
+                    <textarea rows="5" placeholder="Your Message"></textarea>
+                    <button type="submit">Submit Inquiry</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- WhatsApp Button -->
+    <a class="whatsapp" href="https://wa.me/9779802373163" target="_blank" title="Chat with us on WhatsApp">💬</a>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2026 Proficiency Learning Center. All rights reserved.</p>
+        <p>Helping students achieve their dreams of studying abroad and mastering international languages.</p>
+        <div class="footer-links">
+            <a href="#home">Home</a>
+            <a href="#courses">Courses</a>
+            <a href="#about">About</a>
+            <a href="#contact">Contact</a>
+        </div>
+    </footer>
+</body>
+</html>
